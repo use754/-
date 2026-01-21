@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生肖数字对照表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", Arial, sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .search-box {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .search-box input {
+            width: 350px;
+            padding: 12px 18px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-box input:focus {
+            border-color: #4CAF50;
+        }
+        .zodiac-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+        .zodiac-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .zodiac-title span {
+            margin-right: 8px;
+            font-size: 24px;
+        }
+        .number-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .number-item:last-child {
+            border-bottom: none;
+        }
+        .original-number {
+            color: #4CAF50;
+            font-weight: 500;
+        }
+        .arrow {
+            color: #999;
+            margin: 0 10px;
+        }
+        .target-number {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>生肖数字对应关系表</h1>
+        <div class="search-box">
+            <input type="text" placeholder="输入生肖/数字搜索..." onkeyup="filterContent()">
+        </div>
+
+        <!-- 蛇 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐍</span> 蛇</div>
+            <div class="number-item"><span class="original-number">1</span><span class="arrow">→</span><span class="target-number">7[猪]</span></div>
+            <div class="number-item"><span class="original-number">13</span><span class="arrow">→</span><span class="target-number">19[猪]、7[猪]、6[鼠]、7[猪]</span></div>
+            <div class="number-item"><span class="original-number">25</span><span class="arrow">→</span><span class="target-number">31[猪]、19[猪]、12[马]、13[蛇]</span></div>
+            <div class="number-item"><span class="original-number">37</span><span class="arrow">→</span><span class="target-number">43[猪]、31[猪]、18[鼠]、19[猪]</span></div>
+            <div class="number-item"><span class="original-number">49</span><span class="arrow">→</span><span class="target-number">43[猪]、24[马]、25[蛇]</span></div>
+        </div>
+
+        <!-- 龙 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐉</span> 龙</div>
+            <div class="number-item"><span class="original-number">2</span><span class="arrow">→</span><span class="target-number">8[狗]</span></div>
+            <div class="number-item"><span class="original-number">14</span><span class="arrow">→</span><span class="target-number">20[狗]、8[狗]、7[猪]</span></div>
+            <div class="number-item"><span class="original-number">26</span><span class="arrow">→</span><span class="target-number">32[狗]、20[狗]、13[蛇]</span></div>
+            <div class="number-item"><span class="original-number">38</span><span class="arrow">→</span><span class="target-number">44[狗]、32[狗]、19[猪]</span></div>
+        </div>
+
+        <!-- 兔 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐇</span> 兔</div>
+            <div class="number-item"><span class="original-number">3</span><span class="arrow">→</span><span class="target-number">9[鸡]</span></div>
+            <div class="number-item"><span class="original-number">15</span><span class="arrow">→</span><span class="target-number">21[鸡]、9[鸡]、7[猪]、8[狗]</span></div>
+            <div class="number-item"><span class="original-number">27</span><span class="arrow">→</span><span class="target-number">33[鸡]、21[鸡]、13[蛇]、14[龙]</span></div>
+            <div class="number-item"><span class="original-number">39</span><span class="arrow">→</span><span class="target-number">45[鸡]、33[鸡]、19[猪]、20[狗]</span></div>
+        </div>
+
+        <!-- 虎 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐯</span> 虎</div>
+            <div class="number-item"><span class="original-number">4</span><span class="arrow">→</span><span class="target-number">10[猴]、2[龙]</span></div>
+            <div class="number-item"><span class="original-number">16</span><span class="arrow">→</span><span class="target-number">22[猴]、10[猴]、8[狗]</span></div>
+            <div class="number-item"><span class="original-number">28</span><span class="arrow">→</span><span class="target-number">34[猴]、22[猴]、14[龙]</span></div>
+            <div class="number-item"><span class="original-number">40</span><span class="arrow">→</span><span class="target-number">46[猴]、34[猴]、20[狗]</span></div>
+        </div>
+
+        <!-- 牛 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐂</span> 牛</div>
+            <div class="number-item"><span class="original-number">5</span><span class="arrow">→</span><span class="target-number">11[羊]、2[龙]、3[兔]</span></div>
+            <div class="number-item"><span class="original-number">17</span><span class="arrow">→</span><span class="target-number">23[羊]、11[羊]、8[狗]、9[鸡]</span></div>
+            <div class="number-item"><span class="original-number">29</span><span class="arrow">→</span><span class="target-number">35[羊]、23[羊]、14[龙]、15[兔]</span></div>
+            <div class="number-item"><span class="original-number">41</span><span class="arrow">→</span><span class="target-number">47[羊]、35[羊]、20[狗]、21[鸡]</span></div>
+        </div>
+
+        <!-- 鼠 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐀</span> 鼠</div>
+            <div class="number-item"><span class="original-number">6</span><span class="arrow">→</span><span class="target-number">12[马]、3[兔]</span></div>
+            <div class="number-item"><span class="original-number">18</span><span class="arrow">→</span><span class="target-number">24[马]、12[马]、9[鸡]</span></div>
+            <div class="number-item"><span class="original-number">30</span><span class="arrow">→</span><span class="target-number">36[马]、24[马]、15[兔]</span></div>
+            <div class="number-item"><span class="original-number">42</span><span class="arrow">→</span><span class="target-number">48[马]、36[马]、21[鸡]</span></div>
+        </div>
+
+        <!-- 猪 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐖</span> 猪</div>
+            <div class="number-item"><span class="original-number">7</span><span class="arrow">→</span><span class="target-number">13[蛇]、1[蛇]、3[兔]、4[虎]</span></div>
+            <div class="number-item"><span class="original-number">19</span><span class="arrow">→</span><span class="target-number">25[蛇]、13[蛇]、9[鸡]、10[猴]</span></div>
+            <div class="number-item"><span class="original-number">31</span><span class="arrow">→</span><span class="target-number">37[蛇]、25[蛇]、15[兔]、16[虎]</span></div>
+            <div class="number-item"><span class="original-number">43</span><span class="arrow">→</span><span class="target-number">49[蛇]、37[蛇]、21[鸡]、22[猴]</span></div>
+        </div>
+
+        <!-- 狗 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐶</span> 狗</div>
+            <div class="number-item"><span class="original-number">8</span><span class="arrow">→</span><span class="target-number">14[龙]、2[龙]、4[虎]</span></div>
+            <div class="number-item"><span class="original-number">20</span><span class="arrow">→</span><span class="target-number">26[龙]、14[龙]、10[猴]</span></div>
+            <div class="number-item"><span class="original-number">32</span><span class="arrow">→</span><span class="target-number">38[龙]、26[龙]、16[虎]</span></div>
+            <div class="number-item"><span class="original-number">44</span><span class="arrow">→</span><span class="target-number">38[龙]、22[猴]</span></div>
+        </div>
+
+        <!-- 鸡 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐔</span> 鸡</div>
+            <div class="number-item"><span class="original-number">9</span><span class="arrow">→</span><span class="target-number">15[兔]、3[兔]、4[虎]、5[牛]</span></div>
+            <div class="number-item"><span class="original-number">21</span><span class="arrow">→</span><span class="target-number">27[兔]、15[兔]、10[猴]、11[羊]</span></div>
+            <div class="number-item"><span class="original-number">33</span><span class="arrow">→</span><span class="target-number">39[兔]、27[兔]、16[虎]、17[牛]</span></div>
+            <div class="number-item"><span class="original-number">45</span><span class="arrow">→</span><span class="target-number">39[兔]、22[猴]、23[羊]</span></div>
+        </div>
+
+        <!-- 猴 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐒</span> 猴</div>
+            <div class="number-item"><span class="original-number">10</span><span class="arrow">→</span><span class="target-number">16[虎]、4[虎]、5[牛]</span></div>
+            <div class="number-item"><span class="original-number">22</span><span class="arrow">→</span><span class="target-number">28[虎]、16[虎]、11[羊]</span></div>
+            <div class="number-item"><span class="original-number">34</span><span class="arrow">→</span><span class="target-number">40[虎]、28[虎]、17[牛]</span></div>
+            <div class="number-item"><span class="original-number">46</span><span class="arrow">→</span><span class="target-number">40[虎]、23[羊]</span></div>
+        </div>
+
+        <!-- 羊 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐑</span> 羊</div>
+            <div class="number-item"><span class="original-number">11</span><span class="arrow">→</span><span class="target-number">17[牛]、5[牛]、5[牛]、6[鼠]</span></div>
+            <div class="number-item"><span class="original-number">23</span><span class="arrow">→</span><span class="target-number">29[牛]、17[牛]、11[羊]、12[马]</span></div>
+            <div class="number-item"><span class="original-number">35</span><span class="arrow">→</span><span class="target-number">41[牛]、29[牛]、17[牛]、18[鼠]</span></div>
+            <div class="number-item"><span class="original-number">47</span><span class="arrow">→</span><span class="target-number">41[牛]、23[羊]、24[马]</span></div>
+        </div>
+
+        <!-- 马 -->
+        <div class="zodiac-section">
+            <div class="zodiac-title"><span>🐎</span> 马</div>
+            <div class="number-item"><span class="original-number">12</span><span class="arrow">→</span><span class="target-number">18[鼠]、6[鼠]、6[鼠]</span></div>
+            <div class="number-item"><span class="original-number">24</span><span class="arrow">→</span><span class="target-number">30[鼠]、18[鼠]、12[马]</span></div>
+            <div class="number-item"><span class="original-number">36</span><span class="arrow">→</span><span class="target-number">42[鼠]、30[鼠]、18[鼠]</span></div>
+            <div class="number-item"><span class="original-number">48</span><span class="arrow">→</span><span class="target-number">42[鼠]、24[马]</span></div>
+        </div>
+    </div>
+
+    <script>
+        function filterContent() {
+            const input = document.querySelector('.search-box input');
+            const filter = input.value.toUpperCase();
+            const sections = document.querySelectorAll('.zodiac-section');
+
+            sections.forEach(section => {
+                const title = section.querySelector('.zodiac-title').textContent.toUpperCase();
+                const items = section.querySelectorAll('.number-item');
+                let hasMatch = title.includes(filter);
+
+                items.forEach(item => {
+                    const text = item.textContent.toUpperCase();
+                    if (text.includes(filter)) {
+                        hasMatch = true;
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                section.style.display = hasMatch ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
